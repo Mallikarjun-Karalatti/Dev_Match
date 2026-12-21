@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevMatch — Find your pair programmer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="DevMatch home">
+          <span class="brand-mark">&lt;/&gt;</span>
+          <span>DevMatch</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a class="active" href="/">Discover</a>
+          <a href="#matches">Matches</a>
+        </nav>
+        <button class="icon-button" id="themeButton" aria-label="Toggle color theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.91-.1-1.35A7 7 0 0 1 12 3Z"/></svg>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="eyebrow">Developer dating, thoughtfully compiled</p>
+          <h1>Find someone who <em>gets</em> your stack.</h1>
+          <p class="hero-copy">Meet developers for collaboration, coffee, or something that doesn’t throw an exception.</p>
+          <button class="primary-button" id="createButton">
+            <span aria-hidden="true">+</span> Create profile
+          </button>
+        </section>
+
+        <section class="profiles-section" id="matches">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Your feed</p>
+              <h2>Developers near you</h2>
+            </div>
+            <span class="profile-count" id="profileCount">0 profiles</span>
+          </div>
+          <div class="profile-grid" id="profileGrid" aria-live="polite">
+            <div class="loading">Loading profiles...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="profileDialog">
+      <form id="profileForm">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow" id="dialogEyebrow">New match</p>
+            <h2 id="dialogTitle">Create profile</h2>
+          </div>
+          <button type="button" class="close-button" id="closeDialog" aria-label="Close">×</button>
+        </div>
+        <label>Name
+          <input name="name" required minlength="3" maxlength="100" autocomplete="name" />
+        </label>
+        <label>Bio
+          <textarea name="description" required rows="5" maxlength="500" placeholder="Tell potential matches about your stack and what you're looking for."></textarea>
+        </label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" class="secondary-button" id="cancelDialog">Cancel</button>
+          <button type="submit" class="primary-button" id="saveButton">Create profile</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
